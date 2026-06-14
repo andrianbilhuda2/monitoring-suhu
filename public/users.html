@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen User | Monitoring Suhu</title>
+  <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .user-card {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 24px;
+      margin-bottom: 32px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .form-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+    .form-group .field {
+      flex: 1;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 16px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 28px;
+      color: white;
+    }
+    .user-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+    }
+    .user-table th {
+      background: rgba(255,255,255,0.1);
+      padding: 12px 16px;
+      border-radius: 20px;
+    }
+    .user-table td {
+      background: rgba(0,0,0,0.25);
+      padding: 12px 16px;
+      border-radius: 20px;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+    }
+    .action-buttons button {
+      padding: 6px 14px;
+      font-size: 0.8rem;
+    }
+    .role-badge {
+      background: #2c3e50;
+      padding: 4px 12px;
+      border-radius: 30px;
+      display: inline-block;
+    }
+    .role-badge.admin {
+      background: #e67e22;
+    }
+  </style>
+</head>
+<body>
+  <div class="particle-container" id="particleContainer"></div>
+  <div class="container">
+    <div id="navbar"></div>
+    <h1>👥 Manajemen Pengguna</h1>
+    
+    <div class="user-card">
+      <h2>➕ Tambah User Baru</h2>
+      <div class="form-group">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="newUser" placeholder="contoh: john_doe">
+        </div>
+        <div class="field">
+          <label>Password (min 4 karakter)</label>
+          <input type="password" id="newPass" placeholder="******">
+        </div>
+        <div class="field">
+          <label>Role</label>
+          <select id="newRole">
+            <option value="viewer">Viewer (hanya lihat)</option>
+            <option value="admin">Admin (full akses)</option>
+          </select>
+        </div>
+        <button id="addUserBtn" style="margin-bottom: 6px;">➕ Tambah User</button>
+      </div>
+    </div>
+
+    <div class="user-card">
+      <h2>📋 Daftar Pengguna Aktif</h2>
+      <table class="user-table" id="userTable">
+        <thead>
+          <tr><th>Username</th><th>Role</th><th>Dibuat</th><th>Aksi</th></tr>
+        </thead>
+        <tbody></tbody>
+       </table>
+    </div>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/users.js"></script>
+  <script>
+    function createParticle() {
+      const container = document.getElementById('particleContainer');
+      if(!container) return;
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      p.style.width = (Math.random()*10+4)+'px';
+      p.style.left = Math.random()*100+'%';
+      p.style.animationDuration = Math.random()*4+3+'s';
+      p.style.background = `radial-gradient(circle, rgba(255,${Math.random()*100+100},40,0.6), transparent)`;
+      container.appendChild(p);
+      setTimeout(()=>p.remove(),5000);
+    }
+    setInterval(createParticle,280);
+  </script>
+</body>
+</html>
